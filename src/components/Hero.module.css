@@ -1,0 +1,166 @@
+:root {
+  --accent: #2563eb;
+  --accent-dark: #1e40af;
+  --text: #0f172a;
+  --muted: #64748b;
+  --shadow: 0 6px 16px rgba(16, 24, 40, 0.08);
+  --radius: 10px;
+  --transition: 240ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --focus-ring: rgba(37, 99, 235, 0.15);
+}
+
+/* ==== HERO WRAPPER ==== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: transparent; /* fully transparent */
+  /* Optional glass effect 👇
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  */
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+/* ==== LEFT SIDE ==== */
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+}
+.heroSubtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ==== RIGHT SIDE ==== */
+.heroRight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+.searchRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==== INPUT ==== */
+.searchInput {
+    color: rgb(0, 0, 0);
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border var(--transition), box-shadow var(--transition);
+}
+.searchInput::placeholder {
+  color: #94a3b8;
+}
+.searchInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--focus-ring);
+}
+
+/* ==== BUTTONS ==== */
+.primaryBtn,
+.ghostBtn {
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.primaryBtn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
+}
+.primaryBtn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+.primaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ghostBtn {
+  background: transparent;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: var(--accent-dark);
+}
+.ghostBtn:hover {
+  background: rgba(37, 99, 235, 0.05);
+  transform: translateY(-1px);
+}
+
+/* ==== STATUS TEXT ==== */
+.smallStatus {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 18px;
+}
+.errText {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* ==== DESKTOP VIEW ==== */
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+  }
+
+  .heroLeft {
+    flex: 1;
+  }
+
+  .heroRight {
+    flex: 1;
+    align-items: flex-end;
+  }
+
+  .searchRow {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .searchInput {
+    flex: 1;
+  }
+
+  .primaryBtn,
+  .ghostBtn {
+    min-width: 120px;
+  }
+}
+
+/* ==== LARGE SCREENS ==== */
+@media (min-width: 1200px) {
+  .brand {
+    font-size: 26px;
+  }
+  .heroSubtitle {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,86 @@
+:root {
+  --accent: #2563eb;
+  --text: #f1f5f9;
+  --muted: #cbd5e1;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --transition: 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* ==== INFO CARD ==== */
+.infoCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 160px;
+  max-width: 220px;
+  padding: 16px 18px;
+  text-align: center;
+
+  /* bubble glass effect */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.infoCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* ==== TEXT STYLES ==== */
+.infoTitle {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.infoValue {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.infoMeta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ==== RESPONSIVE DESIGN ==== */
+
+/* Mobile */
+@media (max-width: 600px) {
+  .infoCard {
+    min-width: 130px;
+    padding: 12px 14px;
+  }
+  .infoValue {
+    font-size: 18px;
+  }
+  .infoTitle {
+    font-size: 13px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .infoCard {
+    min-width: 150px;
+    padding: 14px 16px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .infoCard {
+    min-width: 180px;
+    padding: 18px 20px;
+  }
+}

@@ -1,0 +1,366 @@
+:root {
+  --text: #1b1b1b;
+  --bg: #ffffff;
+  --card-bg: transparent;
+  --primary: #0078ff;
+  --accent-dark: #005fcc;
+  --shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+  --radius: 16px;
+  --transition: all 0.35s ease;
+  --overlay-dark: rgba(0, 0, 0, 0.28);
+  --overlay-light: rgba(255, 255, 255, 0.06);
+}
+
+/* ============ GLOBAL WRAPPER ============ */
+.appWrap {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;            /* center children horizontally */
+  padding: 24px 12px;             /* page padding */
+  background: linear-gradient(180deg, #e3f2fd 0%, #ffffff 100%);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  transition: background var(--transition), color var(--transition);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* background options (theme classes on .appWrap) */
+.appWrap { background-repeat: no-repeat; background-position: center center; background-size: cover; }
+.theme_default {
+  background-image: url("/themes/normal.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+.theme_sunny { background-image: url("/themes/sunny.jpg"); }
+.theme_cloudy { background-image: url("/themes/cloudy.jpg"); }
+.theme_rain  { background-image: url("/themes/rain.jpg"); }
+.theme_fog   { background-image: url("/themes/fog.jpg"); }
+.theme_snow  { background-image: url("/themes/snow.jpg"); }
+.theme_storm { background-image: url("/themes/storm.jpg"); }
+
+/* overlay & vignette (use .theme_overlay.visible to toggle) */
+.theme_overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.06));
+}
+.theme_overlay.visible { opacity: 1; }
+.theme_vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(1200px 600px at 50% 30%, rgba(0,0,0,0.06), transparent 40%);
+}
+
+/* ============ MAIN CONTAINER ============ */
+.container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: transparent;       /* keep transparent so bg shows */
+  backdrop-filter: blur(4px);
+  border-radius: 12px;
+  box-shadow: none;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* ============ HERO SECTION (top) ============ */
+/* Hero stays wider and functions as the main header */
+.hero {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem;
+  width: min(920px, 98%);
+  margin: 8px auto 20px auto;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.heroLeft { flex: 1 1 240px; min-width: 180px; }
+.heroRight { flex: 1 1 320px; display: flex; gap: 0.75rem; align-items: center; justify-content: flex-end; min-width: 200px; }
+
+.brand { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin: 0; }
+.heroSubtitle { font-size: 1rem; opacity: 0.85; margin-top: 0.25rem; }
+
+/* search layout inside hero */
+.searchRow { display: flex; gap: 0.5rem; align-items: center; width: 100%; }
+.searchInput {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.98rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  outline: none;
+  transition: border var(--transition), box-shadow var(--transition);
+  color: #000; /* typed text black */
+  background: rgba(255,255,255,0.92); /* keep input readable on top of images */
+}
+.searchInput::placeholder { color: #94a3b8; }
+.searchInput:focus { border-color: var(--primary); box-shadow: 0 6px 18px rgba(37,99,235,0.08); }
+
+.primaryBtn, .ghostBtn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition);
+}
+.primaryBtn { background: var(--primary); color: #fff; border: none; box-shadow: 0 6px 14px rgba(0,120,255,0.10); }
+.ghostBtn { background: transparent; color: var(--primary); border: 1px solid rgba(0,120,255,0.12); }
+
+.smallStatus { font-size: 0.9rem; color: rgba(0,0,0,0.7); min-height: 18px; }
+.errText { color: #b91c1c; font-weight: 600; }
+
+/* ============ LAYOUT: main (left + right columns) ============ */
+.main {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 8px;
+}
+
+/* left column (centered stack of larger bubbles) */
+.leftCol {
+  flex: 1 1 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center; /* center its cards */
+  justify-content: flex-start;
+  min-width: 260px;
+  box-sizing: border-box;
+}
+
+/* right column: narrow vertical stack of small info bubbles centered */
+.rightCol {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  min-width: 140px;
+  padding: 0.25rem;
+  box-sizing: border-box;
+}
+
+/* ============ BUBBLE CARD BASE (applies to all non-hero sections) ============ */
+.card,
+.bigCard,
+.tempSection,
+.infoCard,
+.currentSummary {
+  box-sizing: border-box;
+  width: min(420px, 86%);
+  max-width: 420px;
+  min-width: 260px;
+  margin: 0.9rem auto;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 22px rgba(15,23,42,0.05);
+  padding: 1rem 1.2rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+  text-align: center;
+}
+
+/* allow side-by-side inside a row wrapper */
+.cardsRow {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.cardsRow .card,
+.cardsRow .bigCard,
+.cardsRow .tempSection,
+.cardsRow .infoCard {
+  width: clamp(260px, 38%, 360px);
+  margin: 0;
+}
+
+/* hover lift */
+.card:hover,
+.bigCard:hover,
+.tempSection:hover,
+.infoCard:hover,
+.currentSummary:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 42px rgba(15,23,42,0.08);
+}
+
+/* ============ CURRENT SUMMARY (component) ============ */
+.currentSummary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(420px, 86%);
+  max-width: 420px;
+  min-width: 260px;
+  margin: 0.6rem auto;
+  padding: 1rem 1.1rem;
+  text-align: left;
+}
+.currentSummarySmall {
+  width: clamp(220px, 46%, 320px);
+  padding: 0.6rem 0.8rem;
+  gap: 0.6rem;
+}
+.csEmoji {
+  font-size: 2.6rem;
+  width: 3.4rem;
+  height: 3.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: 0 6px 14px rgba(15,23,42,0.04);
+}
+.csBody { display:flex; flex-direction:column; gap:0.12rem; overflow:hidden; }
+.csLabel { font-size: 1.05rem; font-weight:700; color:var(--text); }
+.csPlace { font-size:0.92rem; opacity:0.85; color: rgba(0,0,0,0.65); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+
+/* ============ TEMP SECTION (TempCard) ============ */
+.tempSection {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.tempValue {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--primary); /* inline style can override for dynamic temp colors */
+  line-height: 1;
+  transition: color 220ms ease;
+}
+.tempWord { font-size: 1rem; color: var(--text); font-weight: 600; }
+.tempNote { font-size: 0.9rem; color: rgba(0,0,0,0.65); font-weight:500; }
+
+/* ============ INFO CARD (default) ============ */
+.infoCard {
+  padding: 0.9rem 1rem;
+}
+.infoTitle { font-size: 0.95rem; color: rgba(0,0,0,0.6); text-align:center; }
+.infoValue { font-size: 1.05rem; font-weight:700; margin: 0.25rem 0; text-align:center; }
+.infoMeta { font-size: 0.82rem; opacity:0.75; text-align:center; }
+
+/* ===== Compact small bubbles for right column (Wind / Observed / Code) ===== */
+.infoCard.small,
+.smallInfo {
+  width: clamp(140px, 18vw, 220px);
+  max-width: 220px;
+  min-width: 120px;
+  padding: 0.65rem 0.9rem;
+  margin: 0;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.04);
+  text-align: center;
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.infoCard.small:hover,
+.smallInfo:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15,23,42,0.07); }
+.infoItemLabel { display:block; font-size:0.78rem; opacity:0.75; margin-bottom:0.22rem; font-weight:500; }
+.infoItemValue { font-size:1rem; font-weight:700; }
+
+/* ============ RECENT & FOOTER ROW ============ */
+.footerRow {
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  max-width:1200px;
+  margin: 12px auto 0 auto;
+  padding: 0 8px;
+  box-sizing: border-box;
+}
+.recentWrap { display:flex; gap:0.6rem; justify-content:flex-start; align-items:center; }
+.recentBtn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.recentBtn:hover { transform: translateY(-3px); }
+.credits { opacity:0.7; font-size:0.9rem; }
+
+/* ============ RESPONSIVE TWEAKS ============ */
+@media (max-width: 900px) {
+  .hero { padding: 1rem; width: 100%; flex-direction: column; align-items: stretch; gap:0.8rem; }
+  .heroRight { align-items: stretch; justify-content:flex-start; }
+  .searchRow { flex-direction: column; gap: 0.6rem; }
+  .searchInput { width: 100%; }
+  .leftCol, .rightCol { width: 100%; min-width: unset; align-items: center; }
+  .card, .bigCard, .tempSection, .infoCard, .currentSummary { width: 92%; max-width: 92%; padding: 1rem; }
+  .tempValue { font-size: 36px; }
+  .brand { font-size: 1.4rem; }
+}
+
+/* large screen comfort */
+@media (min-width: 1200px) {
+  .hero { width: min(980px, 98%); padding: 1.4rem 1.6rem; }
+  .tempValue { font-size: 56px; }
+}
+
+/* THEME-SPECIFIC OVERLAYS (optional tweaks) */
+.theme_rain .theme_overlay,
+.theme_fog .theme_overlay,
+.theme_storm .theme_overlay,
+.theme_snow .theme_overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0.32), rgba(0,0,0,0.14));
+}
+.theme_rain .card,
+.theme_fog .card,
+.theme_storm .card,
+.theme_snow .card {
+  background: rgba(0,0,0,0.32); /* darker bubble on stormy themes for readability */
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.theme_sunny { color: #0f172a; }
+.theme_snow { color: #0f172a; }
+
+/* small accessibility / focus */
+button:focus, .searchInput:focus { outline: 3px solid rgba(37,99,235,0.12); outline-offset: 2px; }
+
+/* End of file */
