@@ -67,6 +67,12 @@
   .infoTitle {
     font-size: 13px;
   }
+
+  /* reduce hover effects on touch devices */
+  .infoCard:hover {
+    transform: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
 }
 
 /* Tablet */
@@ -83,4 +89,61 @@
     min-width: 180px;
     padding: 18px 20px;
   }
+}
+
+/* ============ MOBILE & TABLET ADAPTATIONS (keeps desktop intact) ============ */
+/* These rules apply only on narrower screens and DO NOT change your existing desktop rules */
+@media (max-width: 1023px) {
+  /* make cards slightly more translucent on smaller screens for background blending */
+  .infoCard {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    width: 92%;
+    max-width: 520px;
+    margin: 0.5rem auto;
+    padding: 12px 14px;
+  }
+
+  /* small compact variant for right-column or dense layouts */
+  .smallInfo {
+    width: clamp(120px, 44%, 220px);
+    max-width: 220px;
+    min-width: 110px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 6px 16px rgba(15,23,42,0.05);
+    font-weight: 600;
+  }
+
+  .smallInfo .infoValue { font-size: 16px; }
+  .smallInfo .infoTitle { font-size: 12px; }
+
+  /* center text a bit more for mobile */
+  .infoTitle, .infoValue, .infoMeta { text-align: center; }
+}
+
+/* Extra tiny-phone tweaks */
+@media (max-width: 420px) {
+  .infoCard {
+    padding: 10px 12px;
+    min-width: unset;
+    width: 94%;
+  }
+  .infoTitle { font-size: 12.5px; }
+  .infoValue { font-size: 16px; }
+  .infoMeta { font-size: 12px; }
+
+  .smallInfo { width: 48%; padding: 8px 10px; }
+}
+
+/* Accessibility: visible focus ring for keyboard users */
+.infoCard:focus,
+.infoCard:focus-within {
+  outline: 3px solid rgba(37,99,235,0.12);
+  outline-offset: 2px;
 }

@@ -53,15 +53,23 @@
   font-weight: 500;
 }
 
-/* ==== MOBILE VIEW ==== */
-@media (max-width: 600px) {
+/* ==== MOBILE ADAPTATIONS ==== */
+/* These rules only apply on narrow screens; desktop rules above remain unchanged */
+@media (max-width: 1023px) {
+  /* make the card more of a translucent bubble on tablet/phone for better background blending */
   .bigCard {
-    padding: 22px 16px;
-    gap: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px 16px;
+    margin: 0.6rem auto;
+    width: 92%;
+    max-width: 520px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
   }
 
   .bigIcon {
-    font-size: 52px;
+    font-size: 56px;
   }
 
   .bigTitle {
@@ -73,7 +81,29 @@
   }
 }
 
+/* smaller phones: tighten spacing and scale down text for readability */
+@media (max-width: 520px) {
+  .bigCard {
+    padding: 16px 12px;
+    gap: 8px;
+    width: 94%;
+  }
+
+  .bigIcon {
+    font-size: 48px;
+  }
+
+  .bigTitle {
+    font-size: 18px;
+  }
+
+  .bigLocation {
+    font-size: 13px;
+  }
+}
+
 /* ==== DESKTOP (large screens) ==== */
+/* Kept exactly as you provided — no changes here */
 @media (min-width: 1024px) {
   .bigCard {
     padding: 36px 24px;

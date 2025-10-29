@@ -11,14 +11,16 @@
   --overlay-light: rgba(255, 255, 255, 0.06);
 }
 
-/* ============ GLOBAL WRAPPER ============ */
+/* ======================================================
+   GLOBAL / APP WRAPPER
+   ====================================================== */
 .appWrap {
   min-height: 100vh;
   width: 100vw;
   display: flex;
   flex-direction: column;
-  align-items: center;            /* center children horizontally */
-  padding: 24px 12px;             /* page padding */
+  align-items: center;
+  padding: 24px 12px;
   background: linear-gradient(180deg, #e3f2fd 0%, #ffffff 100%);
   color: var(--text);
   font-family: "Inter", system-ui, sans-serif;
@@ -28,8 +30,12 @@
   box-sizing: border-box;
 }
 
-/* background options (theme classes on .appWrap) */
-.appWrap { background-repeat: no-repeat; background-position: center center; background-size: cover; }
+/* background image options applied via theme_* classes */
+.appWrap {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
 .theme_default {
   background-image: url("/themes/normal.jpg");
   background-repeat: no-repeat;
@@ -37,14 +43,14 @@
   background-size: cover;
   background-attachment: fixed;
 }
-.theme_sunny { background-image: url("/themes/sunny.jpg"); }
+.theme_sunny  { background-image: url("/themes/sunny.jpg"); }
 .theme_cloudy { background-image: url("/themes/cloudy.jpg"); }
-.theme_rain  { background-image: url("/themes/rain.jpg"); }
-.theme_fog   { background-image: url("/themes/fog.jpg"); }
-.theme_snow  { background-image: url("/themes/snow.jpg"); }
-.theme_storm { background-image: url("/themes/storm.jpg"); }
+.theme_rain   { background-image: url("/themes/rain.jpg"); }
+.theme_fog    { background-image: url("/themes/fog.jpg"); }
+.theme_snow   { background-image: url("/themes/snow.jpg"); }
+.theme_storm  { background-image: url("/themes/storm.jpg"); }
 
-/* overlay & vignette (use .theme_overlay.visible to toggle) */
+/* overlay & vignette (toggle .theme_overlay.visible) */
 .theme_overlay {
   position: absolute;
   inset: 0;
@@ -55,6 +61,7 @@
   background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.06));
 }
 .theme_overlay.visible { opacity: 1; }
+
 .theme_vignette {
   position: absolute;
   inset: 0;
@@ -63,14 +70,16 @@
   background: radial-gradient(1200px 600px at 50% 30%, rgba(0,0,0,0.06), transparent 40%);
 }
 
-/* ============ MAIN CONTAINER ============ */
+/* ======================================================
+   MAIN CONTAINER
+   ====================================================== */
 .container {
   position: relative;
   z-index: 10;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  background: transparent;       /* keep transparent so bg shows */
+  background: transparent;
   backdrop-filter: blur(4px);
   border-radius: 12px;
   box-shadow: none;
@@ -79,8 +88,10 @@
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
-/* ============ HERO SECTION (top) ============ */
-/* Hero stays wider and functions as the main header */
+/* ======================================================
+   HERO (top header)
+   - Desktop layout preserved
+   ====================================================== */
 .hero {
   display: flex;
   gap: 1rem;
@@ -96,14 +107,38 @@
   box-sizing: border-box;
 }
 
-.heroLeft { flex: 1 1 240px; min-width: 180px; }
-.heroRight { flex: 1 1 320px; display: flex; gap: 0.75rem; align-items: center; justify-content: flex-end; min-width: 200px; }
+.heroLeft {
+  flex: 1 1 240px;
+  min-width: 180px;
+}
+.heroRight {
+  flex: 1 1 320px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 200px;
+}
 
-.brand { font-size: 1.8rem; font-weight: 700; color: var(--primary); margin: 0; }
-.heroSubtitle { font-size: 1rem; opacity: 0.85; margin-top: 0.25rem; }
+.brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+.heroSubtitle {
+  font-size: 1rem;
+  opacity: 0.85;
+  margin-top: 0.25rem;
+}
 
 /* search layout inside hero */
-.searchRow { display: flex; gap: 0.5rem; align-items: center; width: 100%; }
+.searchRow {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+}
 .searchInput {
   flex: 1;
   min-width: 180px;
@@ -114,12 +149,13 @@
   outline: none;
   transition: border var(--transition), box-shadow var(--transition);
   color: #000; /* typed text black */
-  background: rgba(255,255,255,0.92); /* keep input readable on top of images */
+  background: rgba(255,255,255,0.92); /* readable on image */
 }
 .searchInput::placeholder { color: #94a3b8; }
 .searchInput:focus { border-color: var(--primary); box-shadow: 0 6px 18px rgba(37,99,235,0.08); }
 
-.primaryBtn, .ghostBtn {
+.primaryBtn,
+.ghostBtn {
   padding: 0.55rem 0.9rem;
   border-radius: 10px;
   font-size: 0.92rem;
@@ -127,12 +163,14 @@
   transition: transform var(--transition), background var(--transition);
 }
 .primaryBtn { background: var(--primary); color: #fff; border: none; box-shadow: 0 6px 14px rgba(0,120,255,0.10); }
-.ghostBtn { background: transparent; color: var(--primary); border: 1px solid rgba(0,120,255,0.12); }
+.ghostBtn   { background: transparent; color: var(--primary); border: 1px solid rgba(0,120,255,0.12); }
 
 .smallStatus { font-size: 0.9rem; color: rgba(0,0,0,0.7); min-height: 18px; }
-.errText { color: #b91c1c; font-weight: 600; }
+.errText     { color: #b91c1c; font-weight: 600; }
 
-/* ============ LAYOUT: main (left + right columns) ============ */
+/* ======================================================
+   LAYOUT: main (left + right columns)
+   ====================================================== */
 .main {
   display: flex;
   gap: 1.5rem;
@@ -143,19 +181,19 @@
   padding-top: 8px;
 }
 
-/* left column (centered stack of larger bubbles) */
+/* left column (stack of larger bubbles) */
 .leftCol {
   flex: 1 1 520px;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  align-items: center; /* center its cards */
+  align-items: center;
   justify-content: flex-start;
   min-width: 260px;
   box-sizing: border-box;
 }
 
-/* right column: narrow vertical stack of small info bubbles centered */
+/* right column: narrow stack of small info bubbles */
 .rightCol {
   flex: 0 0 auto;
   display: flex;
@@ -169,7 +207,9 @@
   box-sizing: border-box;
 }
 
-/* ============ BUBBLE CARD BASE (applies to all non-hero sections) ============ */
+/* ======================================================
+   BUBBLE CARD BASE (applies to non-hero sections)
+   ====================================================== */
 .card,
 .bigCard,
 .tempSection,
@@ -190,7 +230,7 @@
   text-align: center;
 }
 
-/* allow side-by-side inside a row wrapper */
+/* helper row for side-by-side cards */
 .cardsRow {
   display: flex;
   gap: 1rem;
@@ -219,7 +259,9 @@
   box-shadow: 0 18px 42px rgba(15,23,42,0.08);
 }
 
-/* ============ CURRENT SUMMARY (component) ============ */
+/* ======================================================
+   CURRENT SUMMARY
+   ====================================================== */
 .currentSummary {
   display: flex;
   align-items: center;
@@ -251,7 +293,9 @@
 .csLabel { font-size: 1.05rem; font-weight:700; color:var(--text); }
 .csPlace { font-size:0.92rem; opacity:0.85; color: rgba(0,0,0,0.65); white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
 
-/* ============ TEMP SECTION (TempCard) ============ */
+/* ======================================================
+   TEMP SECTION (TempCard)
+   ====================================================== */
 .tempSection {
   padding: 20px 18px;
   display: flex;
@@ -262,22 +306,22 @@
 .tempValue {
   font-size: 48px;
   font-weight: 800;
-  color: var(--primary); /* inline style can override for dynamic temp colors */
+  color: var(--primary); /* dynamic color via inline styles if needed */
   line-height: 1;
   transition: color 220ms ease;
 }
 .tempWord { font-size: 1rem; color: var(--text); font-weight: 600; }
 .tempNote { font-size: 0.9rem; color: rgba(0,0,0,0.65); font-weight:500; }
 
-/* ============ INFO CARD (default) ============ */
-.infoCard {
-  padding: 0.9rem 1rem;
-}
+/* ======================================================
+   INFO CARD (default)
+   ====================================================== */
+.infoCard { padding: 0.9rem 1rem; }
 .infoTitle { font-size: 0.95rem; color: rgba(0,0,0,0.6); text-align:center; }
 .infoValue { font-size: 1.05rem; font-weight:700; margin: 0.25rem 0; text-align:center; }
 .infoMeta { font-size: 0.82rem; opacity:0.75; text-align:center; }
 
-/* ===== Compact small bubbles for right column (Wind / Observed / Code) ===== */
+/* compact small bubbles for right column (wind/observed/code) */
 .infoCard.small,
 .smallInfo {
   width: clamp(140px, 18vw, 220px);
@@ -299,7 +343,9 @@
 .infoItemLabel { display:block; font-size:0.78rem; opacity:0.75; margin-bottom:0.22rem; font-weight:500; }
 .infoItemValue { font-size:1rem; font-weight:700; }
 
-/* ============ RECENT & FOOTER ROW ============ */
+/* ======================================================
+   RECENT & FOOTER ROW
+   ====================================================== */
 .footerRow {
   display:flex;
   gap:1rem;
@@ -324,25 +370,114 @@
 .recentBtn:hover { transform: translateY(-3px); }
 .credits { opacity:0.7; font-size:0.9rem; }
 
-/* ============ RESPONSIVE TWEAKS ============ */
+/* ======================================================
+   RESPONSIVE TWEAKS
+   - Mobile: tightened spacing so cards sit next-to-next
+   - Desktop: preserved (no changes)
+   ====================================================== */
+
+/* MOBILE (<= 900px) */
 @media (max-width: 900px) {
-  .hero { padding: 1rem; width: 100%; flex-direction: column; align-items: stretch; gap:0.8rem; }
-  .heroRight { align-items: stretch; justify-content:flex-start; }
-  .searchRow { flex-direction: column; gap: 0.6rem; }
-  .searchInput { width: 100%; }
-  .leftCol, .rightCol { width: 100%; min-width: unset; align-items: center; }
-  .card, .bigCard, .tempSection, .infoCard, .currentSummary { width: 92%; max-width: 92%; padding: 1rem; }
-  .tempValue { font-size: 36px; }
+  /* hero becomes stacked */
+  .hero {
+    padding: 1rem;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .heroLeft, .heroRight { align-items: stretch; justify-content: center; width: 100%; }
   .brand { font-size: 1.4rem; }
+
+  /* search stacks */
+  .searchRow { flex-direction: column; gap: 0.45rem; align-items: stretch; }
+  .searchInput { width: 100%; padding: 0.72rem 1rem; border-radius: 12px; }
+  .primaryBtn, .ghostBtn { width: 100%; padding: 0.82rem; font-size: 1rem; border-radius: 10px; }
+
+  /* stack columns vertically with NO gap between them */
+  .main { flex-direction: column; gap: 0; padding-top: 6px; }
+  .leftCol { width: 100%; min-width: unset; align-items: center; gap: 0.12rem; }
+
+  /* right column -> compact 2-up grid with small gap */
+  .rightCol {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.22rem;
+    justify-items: center;
+    align-items: stretch;
+    width: 100%;
+    padding: 0;
+    margin-top: 0;
+  }
+
+  /* card sizing & minimal vertical spacing */
+  .card, .bigCard, .tempSection, .infoCard, .currentSummary {
+    width: 94%;
+    max-width: 94%;
+    min-width: unset;
+    margin: 0.18rem auto;
+    padding: 0.75rem 0.95rem;
+    border-radius: 12px;
+  }
+  .currentSummary { text-align: center; gap: 0.4rem; padding: 0.55rem 0.7rem; margin-bottom: 0.08rem; }
+
+  /* temp card */
+  .tempSection { padding: 12px 10px; gap: 6px; }
+  .tempValue { font-size: 36px; }
+  .tempWord { font-size: 0.96rem; }
+  .tempNote { font-size: 0.85rem; }
+
+  /* compact right-column bubbles */
+  .infoCard.small, .smallInfo {
+    width: 48%;
+    min-width: unset;
+    max-width: unset;
+    padding: 0.5rem 0.55rem;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .infoItemValue { font-size: 0.92rem; }
+
+  /* eliminate leftover top spacing between left/right content */
+  .leftCol > * { margin-bottom: 0; }
+  .tempSection + .rightCol,
+  .currentSummary + .rightCol { margin-top: 0; }
+
+  /* footer stack */
+  .footerRow { flex-direction: column; gap: 0.3rem; align-items: center; padding: 0; margin-top: 6px; }
+
+  /* tappable area */
+  .recentBtn { padding: 0.58rem 0.85rem; border-radius: 12px; font-size: 0.95rem; }
+
+  .smallStatus { font-size: 0.86rem; }
 }
 
-/* large screen comfort */
+/* SMALLER PHONES (<= 520px) */
+@media (max-width: 520px) {
+  .brand { font-size: 1.2rem; }
+  .tempValue { font-size: 32px; }
+  .csEmoji { font-size: 2rem; width: 2.6rem; height: 2.6rem; }
+  .csLabel { font-size: 0.98rem; }
+  .csPlace { font-size: 0.82rem; white-space: normal; }
+
+  /* even tighter spacing */
+  .card, .bigCard, .tempSection, .infoCard, .currentSummary {
+    margin: 0.14rem auto;
+    padding: 0.6rem 0.8rem;
+    width: 96%;
+  }
+  .infoCard.small, .smallInfo { width: 48%; padding: 0.45rem; font-size: 0.86rem; }
+  .searchInput { padding: 0.5rem 0.65rem; font-size: 0.9rem; }
+  .primaryBtn, .ghostBtn { padding: 0.6rem; font-size: 0.9rem; }
+}
+
+/* LARGE SCREENS (>= 1200px) */
 @media (min-width: 1200px) {
   .hero { width: min(980px, 98%); padding: 1.4rem 1.6rem; }
   .tempValue { font-size: 56px; }
 }
 
-/* THEME-SPECIFIC OVERLAYS (optional tweaks) */
+/* THEME-SPECIFIC: darker bubbles for stormy themes */
 .theme_rain .theme_overlay,
 .theme_fog .theme_overlay,
 .theme_storm .theme_overlay,
@@ -353,14 +488,15 @@
 .theme_fog .card,
 .theme_storm .card,
 .theme_snow .card {
-  background: rgba(0,0,0,0.32); /* darker bubble on stormy themes for readability */
+  background: rgba(0,0,0,0.32);
   color: #fff;
   border: 1px solid rgba(255,255,255,0.06);
 }
-.theme_sunny { color: #0f172a; }
-.theme_snow { color: #0f172a; }
 
-/* small accessibility / focus */
+.theme_sunny { color: #0f172a; }
+.theme_snow   { color: #0f172a; }
+
+/* accessibility / focus */
 button:focus, .searchInput:focus { outline: 3px solid rgba(37,99,235,0.12); outline-offset: 2px; }
 
 /* End of file */

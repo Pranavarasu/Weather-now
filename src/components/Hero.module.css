@@ -59,7 +59,7 @@
 
 /* ==== INPUT ==== */
 .searchInput {
-    color: rgb(0, 0, 0);
+  color: rgb(0, 0, 0);
   width: 100%;
   padding: 10px 14px;
   border-radius: var(--radius);
@@ -163,4 +163,70 @@
   .heroSubtitle {
     font-size: 16px;
   }
+}
+
+/* ==== MOBILE ADAPTATIONS (keeps desktop intact) ==== */
+/* These rules only apply on smaller screens and do not change desktop behavior */
+@media (max-width: 767px) {
+  /* stack hero vertically, keep visual style */
+  .hero {
+    padding: 14px;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .heroLeft,
+  .heroRight {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  /* make brand and subtitle slightly smaller for phones */
+  .brand {
+    font-size: 18px;
+    line-height: 1.05;
+  }
+  .heroSubtitle {
+    font-size: 13px;
+  }
+
+  /* search input and buttons become full width and touch-friendly */
+  .searchRow {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .searchInput {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: calc(var(--radius) + 2px);
+  }
+
+  .primaryBtn,
+  .ghostBtn {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: calc(var(--radius) + 2px);
+  }
+
+  /* move status below controls and center it */
+  .smallStatus {
+    text-align: center;
+    font-size: 13px;
+  }
+
+  /* keep hover / transform effects but reduce magnitude for mobile */
+  .primaryBtn:hover,
+  .ghostBtn:hover {
+    transform: none;
+  }
+}
+
+/* Extra tiny-phone tweaks */
+@media (max-width: 420px) {
+  .brand { font-size: 16px; }
+  .searchInput { padding: 10px 12px; font-size: 14px; }
+  .primaryBtn, .ghostBtn { padding: 10px 12px; font-size: 14px; }
+  .hero { padding: 10px; }
 }
